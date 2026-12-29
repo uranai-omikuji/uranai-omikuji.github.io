@@ -115,6 +115,7 @@ section[id],div[id]{scroll-margin-top:74px}
   background:rgba(255,255,255,.09);border:1px solid rgba(224,192,112,.42);color:#f3e7cc;letter-spacing:.04em;
 }
 .hero-tags b{color:var(--gold-2);font-weight:700;margin-left:3px}
+.hero-pr{margin:16px auto 0;font-size:11px;letter-spacing:.04em;color:rgba(243,231,204,.82)}
 
 /* ---------- draw section ---------- */
 .draw-section{position:relative;margin-top:-28px;padding:0 14px;z-index:2}
@@ -299,7 +300,11 @@ section[id],div[id]{scroll-margin-top:74px}
 .pr-card-tag{align-self:flex-start;font-size:10.5px;letter-spacing:.1em;font-weight:700;color:var(--shu);border:1px solid rgba(196,57,47,.4);padding:1px 8px;border-radius:999px}
 .pr-card h3{margin:0;font-family:var(--serif);font-size:16.5px;letter-spacing:.04em}
 .pr-card p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.7}
-.pr-card-cta{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--green)}
+.pr-card-cta{margin-top:4px;font-size:12.5px;font-weight:700;line-height:1.7;color:var(--green)}
+.pr-card-cta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.pr-card-cta a:hover{color:var(--shu)}
+.pr-banner{margin-top:4px;text-align:center}
+.pr-banner img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px}
 .pr-note{margin:14px auto 0;max-width:44em;font-size:11px;color:var(--ink-2);line-height:1.65}
 
 /* ---------- guide ---------- */
@@ -408,6 +413,7 @@ section[id],div[id]{scroll-margin-top:74px}
     <li>九星<b>九紫火星</b></li>
     <li>数秘<b>2</b></li>
   </ul>
+  <p class="hero-pr">PR：本ページはアフィリエイト広告（PR）を含みます</p>
 </section>
 
 <section id="omikuji" class="draw-section" aria-labelledby="drawTitle">
@@ -503,44 +509,33 @@ section[id],div[id]{scroll-margin-top:74px}
   </div>
 </section>
 
-<!-- ============================================================
-     PR枠（A8.net 提携後の差し替え手順メモ）
-     1. 下の <a class="pr-card" data-pr-placeholder ...> の href="#" を
-        A8.netのアフィリエイトURL（https://px.a8.net/svt/ejp?...）に変更する
-     2. data-pr-placeholder 属性を削除する（これで「準備中」のトーストが出なくなる）
-     3. target="_blank" rel="noopener sponsored nofollow" を付ける
-     4. 各カードの直後に A8.net の計測タグ
-        <img border="0" width="1" height="1" src="https://wwwXX.a8.net/0.gif?..." alt=""> を貼る
-     5. カード内に広告主の会社名・サービス名を表記する
-     6. 差し替え後、このコメントは削除してよい
-     ============================================================ -->
 <section id="pr" class="section wrap pr-section" aria-labelledby="prHeading">
   <div class="section-title">
     <span class="eyebrow">おすすめ情報</span>
-    <h2 id="prHeading">💡 本格的にプロへ相談したい方へ <span class="pr-tag">PR</span></h2>
-    <p class="pr-lead">おみくじの結果をもとに、もっと深く恋愛・仕事・金運を占いたい方へ。電話占いや開運アイテム、占い相談の選び方をまとめました。</p>
+    <h2 id="prHeading">💡 本格的にプロへ相談したい方へ <span class="pr-tag">PR（広告）</span></h2>
+    <p class="pr-lead">おみくじの結果をもとに、もっと深く恋愛・仕事・金運を占いたい方へ。電話占いや開運アイテムの選び方をまとめました。<br>※本セクションはアフィリエイト広告（PR）です。</p>
   </div>
   <div class="pr-grid">
-    <a class="pr-card" data-pr-placeholder data-pr-slot="phone-uranai" href="#">
-      <span class="pr-card-tag">電話占い</span>
-      <h3>電話占い・鑑定サービス</h3>
-      <p>深夜や急ぎの相談にも対応した電話占いを比較。恋愛・仕事・人間関係のモヤモヤを、プロの鑑定士がていねいに読み解きます。</p>
-      <span class="pr-card-cta">相談先を見てみる（準備中） →</span>
-    </a>
-    <a class="pr-card" data-pr-placeholder data-pr-slot="kaiun-goods" href="#">
-      <span class="pr-card-tag">開運グッズ</span>
-      <h3>開運アイテム・縁起物</h3>
-      <p>お守りやパワーストーン、縁起物など、2027年の運気をやさしく後押ししてくれる開運アイテムを探せます。</p>
-      <span class="pr-card-cta">アイテムを見てみる（準備中） →</span>
-    </a>
-    <a class="pr-card" data-pr-placeholder data-pr-slot="uranai-guide" href="#">
-      <span class="pr-card-tag">ガイド</span>
-      <h3>開運・占い相談ガイド</h3>
-      <p>電話占い・対面鑑定・占い館の選び方や、初めての相談で気をつけたいポイントをまとめた読みものガイドです。</p>
-      <span class="pr-card-cta">ガイドを読む（準備中） →</span>
-    </a>
+    <div class="pr-card">
+      <span class="pr-card-tag">PR｜電話占い</span>
+      <h3>電話占い【ココナラ】</h3>
+      <p>株式会社ココナラが運営する電話占いサービス。新規会員登録で3,000円無料クーポンプレゼント中です。料金・適用条件は公式サイトでご確認ください。</p>
+      <span class="pr-card-cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BJ29Z+AG9ZVE+2PEO+C3BAQ" target="_blank" rel="noopener sponsored nofollow">電話占い【ココナラ】新規会員登録で3,000円無料クーポンプレゼント中</a> <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BJ29Z+AG9ZVE+2PEO+C3BAQ" alt=""></span>
+    </div>
+    <div class="pr-card">
+      <span class="pr-card-tag">PR｜開運グッズ</span>
+      <h3>ラッキーショップ（水晶院）</h3>
+      <p>お守りやパワーストーンなど、開運アイテムを取り扱うショップです。2027年の運気を意識した縁起物や風水アイテムを探してみてください。</p>
+      <span class="pr-banner"><a href="https://px.a8.net/svt/ejp?a8mat=4BJ29Z+AGVFH6+1JT6+7022P" target="_blank" rel="noopener sponsored nofollow"> <img border="0" width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=261229895633&wid=002&eno=01&mid=s00000007233001176000&mc=1"></a> <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ29Z+AGVFH6+1JT6+7022P" alt=""></span>
+    </div>
+    <div class="pr-card">
+      <span class="pr-card-tag">PR｜電話占い</span>
+      <h3>電話占い【ココナラ】</h3>
+      <p>1分100円から相談できる電話占いサービス。恋愛・仕事・人間関係の相談を、電話でプロの鑑定士に相談できます。詳しい料金・条件は公式サイトでご確認ください。</p>
+      <span class="pr-card-cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BJ29Z+AG9ZVE+2PEO+BYDTU" target="_blank" rel="noopener sponsored nofollow">電話占い【ココナラ】 業界最安値に挑戦・１分100円から</a> <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BJ29Z+AG9ZVE+2PEO+BYDTU" alt=""></span>
+    </div>
   </div>
-  <p class="pr-note">※本ページはアフィリエイト広告（PR）を含みます。リンク先のサービス・商品の購入や契約は、各提供元の条件をよくご確認のうえ、ご自身の判断でお願いいたします。現在「準備中」と表示している枠は、提携先が決まり次第順次公開します。</p>
+  <p class="pr-note">※本ページはアフィリエイト広告（PR）を含みます。リンク先のサービス・商品の購入や契約は、各提供元の条件をよくご確認のうえ、ご自身の判断でお願いいたします。</p>
 </section>
 
 <section id="guide" class="section wrap" aria-labelledby="guideHeading">
@@ -1631,22 +1626,6 @@ dailyEditBirth.addEventListener('click', function(){
   }
   renderDailyBirthState();
 });
-
-/* =========================================================
-   8. PR枠（仮枠）クリック処理
-   ========================================================= */
-
-var placeholders = document.querySelectorAll('[data-pr-placeholder]');
-for (var pi = 0; pi < placeholders.length; pi++){
-  (function(a){
-    a.addEventListener('click', function(e){
-      if (a.getAttribute('href') === '#'){
-        e.preventDefault();
-        showToast('こちらの提携先は準備中です。公開まで今しばらくお待ちください🙏');
-      }
-    });
-  })(placeholders[pi]);
-}
 
 /* =========================================================
    9. 初期化
