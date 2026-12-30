@@ -277,7 +277,7 @@ section[id],div[id]{scroll-margin-top:74px}
 .daily-btns .btn-primary{margin-top:4px}
 .daily-btns .btn-outline{width:100%;max-width:360px;padding:12px 16px;font-size:14px}
 #dailyBirthNote{margin:0 0 10px;font-size:13px;color:var(--ink-2)}
-.daily-card{text-align:left}
+.daily-card{text-align:left;scroll-margin-top:74px}
 .daily-head{display:flex;align-items:center;gap:12px}
 .daily-date{margin:0;font-family:var(--serif);font-size:16px;font-weight:700}
 .daily-for{margin:2px 0 2px;font-size:12px;color:var(--ink-2)}
@@ -327,7 +327,7 @@ section[id],div[id]{scroll-margin-top:74px}
   background:var(--card);color:var(--ink);border:1px solid rgba(224,192,112,.6);
   box-shadow:0 4px 14px rgba(0,0,0,.16);
 }
-.next-step-item{display:flex;align-items:flex-start;gap:8px;margin:0;font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.55;letter-spacing:.02em}
+.next-step-item{display:flex;align-items:flex-start;gap:8px;margin:0;font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.55;letter-spacing:.02em;text-wrap:balance}
 .next-step-icon{flex:none;font-size:19px;line-height:1.35}
 .next-step-sub{display:inline-block;margin:8px 0 0;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.03em;line-height:1.5;color:var(--shu);background:var(--bg-2);border:1px solid rgba(196,57,47,.28)}
 .next-step-card.is-lucky .next-step-sub{color:#7a5a12;border-color:rgba(184,137,45,.45)}
@@ -1663,7 +1663,8 @@ function drawDaily(birth){
   showDailyCard(result, true);
   showToast('今日のおみくじを引きました');
   setTimeout(function(){
-    dailyCard.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    var dailyResultEl = dailyCard.querySelector('.daily-card') || dailyCard;
+    dailyResultEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   }, 80);
 }
 
