@@ -307,6 +307,50 @@ section[id],div[id]{scroll-margin-top:74px}
 .pr-banner img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:10px}
 .pr-note{margin:14px auto 0;max-width:44em;font-size:11px;color:var(--ink-2);line-height:1.65}
 
+/* ---------- next-step（結果直下のPR導線） ---------- */
+.next-step{
+  position:relative;margin-top:18px;padding:20px 14px 16px;border-radius:24px;text-align:center;overflow:hidden;
+  color:#f7efdf;background:linear-gradient(160deg,#161e36 0%,#27355c 55%,#3c2a35 100%);
+  border:2px solid rgba(224,192,112,.65);
+  box-shadow:0 10px 26px rgba(28,38,64,.32);
+}
+.next-step::before{content:"";position:absolute;inset:6px;border:1px solid rgba(224,192,112,.28);border-radius:17px;pointer-events:none}
+.next-step > *{position:relative;z-index:1}
+.next-step-head{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.next-step-kicker{margin:0;font-family:var(--serif);font-size:11.5px;letter-spacing:.22em;color:var(--gold-2)}
+.next-step .pr-tag{background:#f0d898;color:#1c2640}
+.next-step-title{margin:8px 0 4px;font-family:var(--serif);font-size:19px;line-height:1.5;letter-spacing:.05em;color:#fff8e8}
+.next-step-lead{margin:0 0 4px;font-size:12px;line-height:1.65;color:#e2d6bf}
+.next-step-cards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.next-step-card{
+  padding:14px 14px 14px;border-radius:18px;text-align:left;
+  background:var(--card);color:var(--ink);border:1px solid rgba(224,192,112,.6);
+  box-shadow:0 4px 14px rgba(0,0,0,.16);
+}
+.next-step-item{display:flex;align-items:flex-start;gap:8px;margin:0;font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.55;letter-spacing:.02em}
+.next-step-icon{flex:none;font-size:19px;line-height:1.35}
+.next-step-sub{display:inline-block;margin:8px 0 0;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.03em;line-height:1.5;color:var(--shu);background:var(--bg-2);border:1px solid rgba(196,57,47,.28)}
+.next-step-card.is-lucky .next-step-sub{color:#7a5a12;border-color:rgba(184,137,45,.45)}
+.cta-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:52px;margin-top:12px;padding:14px 18px;
+  border-radius:999px;font-family:var(--serif);font-size:16.5px;font-weight:700;letter-spacing:.06em;line-height:1.3;
+  text-decoration:none;transition:transform .15s,box-shadow .15s,filter .15s;
+}
+.cta-btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.cta-btn:active{transform:translateY(1px)}
+.cta-btn-shu{color:#fff8ec;background:linear-gradient(160deg,#d24a3e,#a92b22);border:2px solid #f1d9a6;box-shadow:0 6px 16px rgba(160,40,30,.3),inset 0 1px 0 rgba(255,255,255,.25)}
+.cta-btn-gold{color:#2a1c05;background:linear-gradient(160deg,#f0d287,#c9992f);border:2px solid #fff0c4;box-shadow:0 6px 16px rgba(120,80,20,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+.cta-btn:focus-visible{outline:3px solid rgba(224,192,112,.85);outline-offset:2px}
+.next-step-note{margin:12px auto 0;max-width:40em;font-size:10.5px;line-height:1.65;color:#d5c9b3;text-align:center}
+@media (min-width:640px){
+  .next-step-cards{grid-template-columns:1fr 1fr}
+}
+@media (prefers-color-scheme: dark){
+  .next-step-sub{color:#ffb0a3;border-color:rgba(255,176,163,.4)}
+  .next-step-card.is-lucky .next-step-sub{color:var(--gold-2);border-color:rgba(224,192,112,.45)}
+}
+
 /* ---------- guide ---------- */
 .guide-grid{display:grid;gap:12px}
 .guide-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:0 2px 10px rgba(60,40,20,.05)}
@@ -1245,6 +1289,29 @@ var savedBirthEl = $('savedBirth');
 var current = null;
 var isDrawing = false;
 
+/* 結果の直下に置くPR導線（A8.net本番広告リンク・1x1計測タグは既存のものをそのまま使用） */
+function nextStepHtml(){
+  return '' +
+  '<aside class="next-step" aria-label="今の運勢をさらに伸ばす・迷いを晴らす次の一手（PR）">' +
+    '<div class="next-step-head"><span class="pr-tag">PR（広告）</span><span class="next-step-kicker">次の一手</span></div>' +
+    '<h3 class="next-step-title">今の運勢をさらに伸ばす<br>迷いを晴らす次の一手</h3>' +
+    '<p class="next-step-lead">おみくじの結果をもとに、プロの鑑定や開運アイテムでもう一歩先へ（PR）。</p>' +
+    '<div class="next-step-cards">' +
+      '<div class="next-step-card">' +
+        '<p class="next-step-item"><span class="next-step-icon" aria-hidden="true">🔮</span><span>2027年の転機・恋愛やお金の悩みをプロに直接相談</span></p>' +
+        '<p class="next-step-sub">初回最大30分無料／3,000円無料クーポン付</p>' +
+        '<a class="cta-btn cta-btn-shu" href="https://px.a8.net/svt/ejp?a8mat=4BJ29Z+AG9ZVE+2PEO+C3BAQ" target="_blank" rel="noopener sponsored nofollow">無料で相談してみる →</a> <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BJ29Z+AG9ZVE+2PEO+C3BAQ" alt="">' +
+      '</div>' +
+      '<div class="next-step-card is-lucky">' +
+        '<p class="next-step-item"><span class="next-step-icon" aria-hidden="true">✨</span><span>2027年の運気を後押しする開運アイテム</span></p>' +
+        '<p class="next-step-sub">大吉・金運アップ</p>' +
+        '<a class="cta-btn cta-btn-gold" href="https://px.a8.net/svt/ejp?a8mat=4BJ29Z+AGVFH6+1JT6+7022P" target="_blank" rel="noopener sponsored nofollow">開運アイテムを見る →</a> <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ29Z+AGVFH6+1JT6+7022P" alt="">' +
+      '</div>' +
+    '</div>' +
+    '<p class="next-step-note">※本セクションはアフィリエイト広告（PR）です。料金・適用条件は各公式サイトでご確認ください。</p>' +
+  '</aside>';
+}
+
 function renderYearResult(f){
   var cats = CATEGORIES.map(function(cat){
     var sc = f.scores[cat.key];
@@ -1444,7 +1511,7 @@ function drawYear(birth){
     saveJSON(BIRTH_KEY, birth);
     updateSavedBirthNote();
 
-    resultEl.innerHTML = renderYearResult(current);
+    resultEl.innerHTML = renderYearResult(current) + nextStepHtml();
     resultEl.hidden = false;
     furtherEl.hidden = false;
     bindResultActions();
@@ -1556,7 +1623,7 @@ function renderDailyBirthState(){
 function showDailyCard(result, animate){
   dailySetup.hidden = true;
   dailyCard.hidden = false;
-  dailyCard.innerHTML = renderDailyCard(result, animate);
+  dailyCard.innerHTML = renderDailyCard(result, animate) + nextStepHtml();
 }
 
 function syncDailySetup(){
