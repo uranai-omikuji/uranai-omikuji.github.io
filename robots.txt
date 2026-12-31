@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uranai-omikuji.github.io/sitemap.xml
