@@ -297,6 +297,7 @@ section[id],div[id]{scroll-margin-top:74px}
 .daily-msg{margin:14px 0 4px;font-size:15px;font-weight:600;line-height:1.75;padding:12px 14px;border-radius:14px;background:var(--card-2);border-left:4px solid var(--shu)}
 .daily-card .lucky-grid{margin-top:12px}
 .daily-next{margin:14px 0 0;font-size:12px;color:var(--ink-2);text-align:center}
+.daily-share-line{display:block;width:100%;min-height:48px;margin-top:14px;padding:12px 16px;font-size:15px;line-height:1.5;border-radius:14px}
 
 /* ---------- PR ---------- */
 .pr-section .section-title h2{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
@@ -1619,7 +1620,23 @@ function renderDailyCard(result, animate){
       '</div>' +
     '</div>' +
     '<p class="daily-next">🌙 今日の運勢は引きました。次のおみくじは、日付が変わると引けます。</p>' +
+    '<button type="button" class="btn-share btn-line daily-share-line" id="dailyShareLine">今日の結果をLINEで送る</button>' +
   '</div>';
+}
+
+function buildDailyShareText(result){
+  var d = new Date(result.dateStr + 'T00:00:00');
+  var dateLabel = d.toLocaleDateString('ja-JP', { year:'numeric', month:'long', day:'numeric', weekday:'short' });
+  return [
+    '🔮 ' + dateLabel + ' の今日のおみくじ',
+    '運勢：' + result.rank.name,
+    result.message,
+    'ラッキーカラー：' + result.color.name,
+    'ラッキーアイテム：' + result.item,
+    '開運アクション：' + result.action,
+    '#今日のおみくじ #おみくじラボ',
+    'https://uranai-omikuji.github.io/'
+  ].join('\n');
 }
 
 function renderDailyBirthState(){
@@ -1654,6 +1671,10 @@ function showDailyCard(result, animate){
   dailySetup.hidden = true;
   dailyCard.hidden = false;
   dailyCard.innerHTML = renderDailyCard(result, animate) + nextStepHtml();
+  var dailyShareLine = dailyCard.querySelector('#dailyShareLine');
+  if (dailyShareLine) dailyShareLine.addEventListener('click', function(){
+    window.open('https://line.me/R/msg/text/?' + encodeURIComponent(buildDailyShareText(result)), '_blank', 'noopener');
+  });
 }
 
 function syncDailySetup(){
