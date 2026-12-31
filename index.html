@@ -1392,14 +1392,6 @@ function renderYearResult(f){
         '<strong>' + f.action + '</strong>' +
       '</div>' +
     '</div>' +
-    '<div class="reading-notes">' +
-      '<h4>星読みメモ</h4>' +
-      '<ul>' +
-        '<li><b>本命星 ' + f.star.name + '</b>（' + f.star.keyword + '）<br>' + f.star.y2027 + '</li>' +
-        '<li><b>' + lpText + '</b></li>' +
-        '<li><b>' + f.eto.name + '年（' + f.eto.kana + '）生まれ</b>：' + f.eto.trait + '</li>' +
-      '</ul>' +
-    '</div>' +
     '<div class="share-block">' +
       '<p class="share-label">結果をシェアする</p>' +
       '<div class="share-row">' +
@@ -1407,6 +1399,14 @@ function renderYearResult(f){
         '<button type="button" class="btn-share btn-line" id="shareLine">LINE でシェア</button>' +
         '<button type="button" class="btn-share btn-copy" id="copyResult">結果をコピー</button>' +
       '</div>' +
+    '</div>' +
+    '<div class="reading-notes">' +
+      '<h4>星読みメモ</h4>' +
+      '<ul>' +
+        '<li><b>本命星 ' + f.star.name + '</b>（' + f.star.keyword + '）<br>' + f.star.y2027 + '</li>' +
+        '<li><b>' + lpText + '</b></li>' +
+        '<li><b>' + f.eto.name + '年（' + f.eto.kana + '）生まれ</b>：' + f.eto.trait + '</li>' +
+      '</ul>' +
     '</div>' +
     '<div class="result-actions">' +
       '<button type="button" class="btn-outline" id="drawAnother">別の人の分も占う</button>' +
