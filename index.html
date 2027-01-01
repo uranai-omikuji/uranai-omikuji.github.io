@@ -363,6 +363,22 @@ section[id],div[id]{scroll-margin-top:74px}
   .next-step-card.is-lucky .next-step-sub{color:var(--gold-2);border-color:rgba(224,192,112,.45)}
 }
 
+/* ---------- pr-top（年運結果の1画面目に置くコンパクトPR導線） ---------- */
+.pr-top{
+  position:relative;margin:2px 0 16px;padding:10px 12px 11px;border-radius:16px;text-align:center;
+  background:linear-gradient(160deg,#fff8e6 0%,#fbeed0 100%);
+  border:1.5px solid rgba(184,137,45,.62);
+  box-shadow:0 3px 10px rgba(120,80,20,.10);
+}
+.pr-top img{position:absolute;left:-9999px;width:1px;height:1px;border:0;overflow:hidden}
+.pr-top-head{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;margin:0 0 6px}
+.pr-top-head .pr-tag{background:#3a2c18;color:#fff4d8}
+.pr-top-kicker{margin:0;font-family:var(--serif);font-size:11.5px;font-weight:700;letter-spacing:.16em;color:#7a5a12}
+.pr-top .cta-btn{min-height:46px;margin-top:8px;padding:10px 14px;font-size:15px;letter-spacing:.04em}
+.pr-top .cta-btn-shu{box-shadow:0 4px 12px rgba(160,40,30,.26),inset 0 1px 0 rgba(255,255,255,.25)}
+.pr-top .cta-btn-gold{box-shadow:0 4px 12px rgba(120,80,20,.24),inset 0 1px 0 rgba(255,255,255,.45)}
+.pr-top-note{margin:8px 0 0;font-size:10px;line-height:1.5;color:#6a5a44}
+
 /* ---------- guide ---------- */
 .guide-grid{display:grid;gap:12px}
 .guide-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:0 2px 10px rgba(60,40,20,.05)}
@@ -1343,6 +1359,18 @@ function nextStepHtml(){
   '</aside>';
 }
 
+/* 年運結果の1画面目（大吉スタンプ直下）に置くコンパクトPR導線。
+   A8.net本番広告リンク・1x1計測タグは nextStepHtml() と同じものをそのまま使用（既存タグは無改変）。 */
+function topPrHtml(){
+  return '' +
+  '<aside class="pr-top" aria-label="次の一手（PR広告）">' +
+    '<div class="pr-top-head"><span class="pr-tag">PR（広告）</span><span class="pr-top-kicker">｜次の一手</span></div>' +
+    '<a class="cta-btn cta-btn-shu" href="https://px.a8.net/svt/ejp?a8mat=4BJ29Z+AG9ZVE+2PEO+C3BAQ" target="_blank" rel="noopener sponsored nofollow">無料で相談してみる →</a> <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BJ29Z+AG9ZVE+2PEO+C3BAQ" alt="">' +
+    '<a class="cta-btn cta-btn-gold" href="https://px.a8.net/svt/ejp?a8mat=4BJ29Z+AGVFH6+1JT6+7022P" target="_blank" rel="noopener sponsored nofollow">開運アイテムを見る →</a> <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BJ29Z+AGVFH6+1JT6+7022P" alt="">' +
+    '<p class="pr-top-note">※本枠はアフィリエイト広告（PR）です</p>' +
+  '</aside>';
+}
+
 function renderYearResult(f){
   var cats = CATEGORIES.map(function(cat){
     var sc = f.scores[cat.key];
@@ -1370,6 +1398,7 @@ function renderYearResult(f){
         '</ul>' +
       '</div>' +
     '</div>' +
+    topPrHtml() +
     '<div class="theme-block">' +
       '<span class="label">2027年のテーマ</span>' +
       '<h3 class="theme-title">「' + f.theme.title + '」</h3>' +
